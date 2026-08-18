@@ -26,6 +26,6 @@ export const config = {
     "/add-tutor/:path*",
     "/my-tutors/:path*",
     "/my-booked-sessions/:path*",
-    "/tutors/:path*",
+    "/tutors/:id",
   ],
 };

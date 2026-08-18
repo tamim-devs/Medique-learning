@@ -91,3 +91,21 @@ export const cancelBooking = async (id) => {
 
   return result;
 };
+
+export const getFeaturedTutor = async () => {
+  const res = await fetch(`${baseUrl}/api/featured`, {
+    cache: "no-store",
+  });
+
+  console.log("Featured API URL:", `${baseUrl}/api/featured`);
+  console.log("Featured API status:", res.status);
+
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.log("Featured API error:", errorText);
+
+    throw new Error(`Failed to fetch featured tutors: ${res.status}`);
+  }
+
+  return res.json();
+};;
