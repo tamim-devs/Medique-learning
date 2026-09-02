@@ -6,27 +6,39 @@ import { Trash2 } from "lucide-react";
 const DeleteTutorButton = ({ tutorId }) => {
   const [open, setOpen] = useState(false);
 
-  const handleDelete = async () => {
-    try {
-      const res = await fetch(
-        `${process.env.NEXT_PUBLIC_SERVER_URL}/api/tutor/${tutorId}`,
-        {
-          method: "DELETE",
-        }
-      );
+const handleDelete = async () => {
+  try {
+    const { data: tokenData, error } = await authClient.token();
 
-      if (!res.ok) {
-        throw new Error("Failed to delete tutor");
-      }
-
-      setOpen(false);
-
-      // পরে এখানে toast + router.refresh() দিতে পারো
-      window.location.reload();
-    } catch (error) {
-      console.error(error);
+    if (error || !tokenData?.token) {
+      throw new Error("Authentication token not found");
     }
-  };
+
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_SERVER_URL}/api/tutor/${tutorId}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${tokenData.token}`,
+        },
+      }
+    );
+
+    const result = await res.json();
+
+    if (!res.ok) {
+      throw new Error(result?.message || "Failed to delete tutor");
+    }
+
+    toast.success("Tutor deleted successfully!");
+
+    setOpen(false);
+    window.location.reload();
+  } catch (error) {
+    console.error("Delete tutor error:", error);
+    toast.error(error.message || "Failed to delete tutor");
+  }
+};
 
   return (
     <>

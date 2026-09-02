@@ -98,7 +98,7 @@ export const getFeaturedTutor = async () => {
   });
 
   console.log("Featured API URL:", `${baseUrl}/api/featured`);
-  console.log("Featured API status:", res.status);
+  console.log("Featured API status:", res.status); 
 
   if (!res.ok) {
     const errorText = await res.text();
