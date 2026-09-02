@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
 
 const DeleteTutorButton = ({ tutorId }) => {
   const [open, setOpen] = useState(false);
