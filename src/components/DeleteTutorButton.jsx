@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
 
 const DeleteTutorButton = ({ tutorId }) => {
   const [open, setOpen] = useState(false);
